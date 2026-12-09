@@ -1,0 +1,22 @@
+{
+  "buildCommand": "npm run build -- --configuration ${NG_CONFIG:-production}",
+  "outputDirectory": "dist/privatni-casovi",
+  "framework": null,
+  "redirects": [
+    {
+      "source": "/home",
+      "destination": "/",
+      "permanent": true
+    }
+  ],
+  "rewrites": [
+    {
+      "source": "/sitemap.xml",
+      "destination": "https://api.privatnicasovi.me/sitemap.xml"
+    },
+    {
+      "source": "/((?!.*\\.).*)",
+      "destination": "/index.html"
+    }
+  ]
+}

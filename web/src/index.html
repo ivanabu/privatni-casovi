@@ -1,0 +1,269 @@
+<!doctype html>
+<html lang="sr">
+<head>
+  <meta charset="utf-8">
+  <title>Privatni Časovi – pronađi nastavnika u Crnoj Gori</title>
+
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-QWP66W4SZ4"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-QWP66W4SZ4');
+  </script>
+  <base href="/">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="description" content="Pronađite nastavnika za privatne časove u Crnoj Gori: matematika, engleski, programiranje, gitara i još mnogo predmeta. Uporedite cijene i ocjene i rezervišite termin online.">
+  <meta name="robots" content="index, follow">
+
+  <!-- Open Graph. og:url namjerno nije ovdje: ovaj HTML se vraća za SVAKU adresu, pa bi botovi koji ne
+       pokreću JavaScript (Viber, WhatsApp, Facebook) svaki podijeljeni link vezali za početnu.
+       Bez og:url koriste stvarnu adresu; aplikacija og:url postavlja po stranici (SeoService). -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Privatni Časovi">
+  <meta property="og:locale" content="sr_ME">
+  <meta property="og:title" content="Privatni Časovi – pronađi nastavnika u Crnoj Gori">
+  <meta property="og:description" content="Pronađite nastavnika za privatne časove u Crnoj Gori: matematika, engleski, programiranje, gitara i još mnogo predmeta. Uporedite cijene i ocjene i rezervišite termin online.">
+  <meta property="og:image" content="https://www.privatnicasovi.me/assets/icons/og-image.png">
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Privatni Časovi – pronađi nastavnika u Crnoj Gori">
+  <meta name="twitter:description" content="Pronađite nastavnika za privatne časove u Crnoj Gori.">
+  <meta name="twitter:image" content="https://www.privatnicasovi.me/assets/icons/og-image.png">
+  <link rel="icon" type="image/x-icon" href="favicon.ico">
+  <link rel="manifest" href="manifest.webmanifest">
+  <meta name="theme-color" content="#0c6ebd">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Privatni Časovi">
+  <link rel="apple-touch-icon" sizes="180x180" href="assets/icons/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400..800&display=swap" rel="stylesheet">
+  <style>
+    #app-splash {
+      position: fixed;
+      inset: 0;
+      background: linear-gradient(150deg, #071e3d 0%, #0c3d7a 45%, #1a1550 100%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      z-index: 99999;
+      overflow: hidden;
+      transition: opacity 0.7s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    #app-splash.splash-out {
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    /* Floating blobs */
+    .sp-blob {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(60px);
+      opacity: 0.18;
+      animation: sp-blob-drift ease-in-out infinite alternate;
+    }
+    @keyframes sp-blob-drift {
+      from { transform: translate(0, 0) scale(1); }
+      to   { transform: translate(30px, -40px) scale(1.1); }
+    }
+
+    /* Grid dots overlay */
+    #app-splash::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image: radial-gradient(circle, rgba(255,255,255,0.06) 1px, transparent 1px);
+      background-size: 32px 32px;
+    }
+
+    .sp-content {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 20px;
+    }
+
+    /* Icon */
+    .sp-icon-wrap {
+      position: relative;
+      width: 100px;
+      height: 100px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      animation: sp-icon-in 0.7s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+    }
+    @keyframes sp-icon-in {
+      from { transform: scale(0) rotate(-25deg); opacity: 0; }
+      to   { transform: scale(1) rotate(0deg);   opacity: 1; }
+    }
+    .sp-ring {
+      position: absolute;
+      inset: 0;
+      border-radius: 50%;
+      border: 2px solid rgba(255,255,255,0.12);
+      animation: sp-ring-pulse 2.4s ease-in-out infinite;
+    }
+    .sp-ring:nth-child(2) {
+      inset: -14px;
+      border-color: rgba(12,110,189,0.25);
+      animation-delay: 0.6s;
+    }
+    .sp-ring:nth-child(3) {
+      inset: -28px;
+      border-color: rgba(139,92,246,0.15);
+      animation-delay: 1.2s;
+    }
+    @keyframes sp-ring-pulse {
+      0%, 100% { transform: scale(1);    opacity: 0.5; }
+      50%       { transform: scale(1.06); opacity: 1;   }
+    }
+    .sp-icon {
+      width: 72px;
+      height: 72px;
+      background: rgba(255,255,255,0.08);
+      border-radius: 22px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 1px solid rgba(255,255,255,0.18);
+      box-shadow: 0 8px 32px rgba(12,110,189,0.45), inset 0 1px 0 rgba(255,255,255,0.1);
+      backdrop-filter: blur(12px);
+      animation: sp-icon-glow 3s ease-in-out infinite alternate;
+    }
+    @keyframes sp-icon-glow {
+      from { box-shadow: 0 8px 32px rgba(12,110,189,0.4); }
+      to   { box-shadow: 0 8px 48px rgba(139,92,246,0.5); }
+    }
+
+    /* Title */
+    .sp-title {
+      font-family: 'DM Sans', sans-serif;
+      font-size: 2rem;
+      font-weight: 700;
+      color: #ffffff;
+      letter-spacing: -0.5px;
+      text-align: center;
+      text-shadow: 0 2px 24px rgba(0,0,0,0.4);
+      animation: sp-slide-up 0.7s 0.15s cubic-bezier(0.34, 1.2, 0.64, 1) both;
+    }
+    .sp-subtitle {
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.9rem;
+      color: rgba(255,255,255,0.55);
+      letter-spacing: 0.3px;
+      text-align: center;
+      animation: sp-slide-up 0.7s 0.28s cubic-bezier(0.34, 1.2, 0.64, 1) both;
+    }
+    @keyframes sp-slide-up {
+      from { transform: translateY(18px); opacity: 0; }
+      to   { transform: translateY(0);    opacity: 1; }
+    }
+
+    /* Progress bar */
+    .sp-bar-track {
+      width: 200px;
+      height: 3px;
+      background: rgba(255,255,255,0.08);
+      border-radius: 100px;
+      overflow: hidden;
+      animation: sp-slide-up 0.5s 0.45s both;
+    }
+    .sp-bar-fill {
+      height: 100%;
+      border-radius: 100px;
+      background: linear-gradient(90deg, #0c6ebd, #10b981);
+      box-shadow: 0 0 10px rgba(16,185,129,0.7);
+      width: 0%;
+      animation: sp-progress 12s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+    }
+    @keyframes sp-progress {
+      0%   { width: 0%;  }
+      20%  { width: 30%; }
+      50%  { width: 55%; }
+      75%  { width: 74%; }
+      90%  { width: 88%; }
+      100% { width: 95%; }
+    }
+
+    /* Bouncing dots */
+    .sp-dots {
+      display: flex;
+      gap: 7px;
+      animation: sp-slide-up 0.5s 0.55s both;
+    }
+    .sp-dots span {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.35);
+      animation: sp-dot 1.5s ease-in-out infinite;
+    }
+    .sp-dots span:nth-child(1) { animation-delay: 0.0s; }
+    .sp-dots span:nth-child(2) { animation-delay: 0.2s; }
+    .sp-dots span:nth-child(3) { animation-delay: 0.4s; }
+    @keyframes sp-dot {
+      0%, 60%, 100% { transform: translateY(0);   background: rgba(255,255,255,0.3); }
+      30%            { transform: translateY(-8px); background: #10b981; }
+    }
+
+    .sp-hint {
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.72rem;
+      color: rgba(255,255,255,0.28);
+      letter-spacing: 0.8px;
+      text-transform: uppercase;
+      animation: sp-slide-up 0.5s 0.65s both;
+    }
+  </style>
+</head>
+<body>
+  <div id="app-splash">
+    <!-- Blobs -->
+    <div class="sp-blob" style="width:420px;height:420px;background:#0c6ebd;top:-120px;left:-140px;animation-duration:9s;"></div>
+    <div class="sp-blob" style="width:320px;height:320px;background:#8b5cf6;bottom:-80px;right:-100px;animation-duration:11s;animation-delay:2s;"></div>
+    <div class="sp-blob" style="width:200px;height:200px;background:#10b981;top:40%;left:60%;animation-duration:13s;animation-delay:4s;"></div>
+
+    <div class="sp-content">
+      <div class="sp-icon-wrap">
+        <div class="sp-ring"></div>
+        <div class="sp-ring"></div>
+        <div class="sp-ring"></div>
+        <div class="sp-icon">
+          <svg width="38" height="38" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M12 3L1 9l11 6 9-4.91V17h2V9L12 3z" fill="#ffffff"/>
+            <path d="M5 13.18v4L12 21l7-3.82v-4L12 17l-7-3.82z" fill="rgba(255,255,255,0.65)"/>
+          </svg>
+        </div>
+      </div>
+
+      <div>
+        <div class="sp-title">Privatni Časovi</div>
+        <div class="sp-subtitle">Pronađi nastavnika koji ti odgovara</div>
+      </div>
+
+      <div class="sp-bar-track">
+        <div class="sp-bar-fill"></div>
+      </div>
+
+      <div class="sp-dots">
+        <span></span><span></span><span></span>
+      </div>
+
+      <div class="sp-hint">Učitavanje aplikacije</div>
+    </div>
+  </div>
+
+  <app-root></app-root>
+  <noscript>Molimo omogućite JavaScript za korišćenje ove aplikacije.</noscript>
+</body>
+</html>

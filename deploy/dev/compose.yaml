@@ -1,0 +1,62 @@
+# Dev okruženje na Hetzneru (https://dev.privatnicasovi.me).
+# Na serveru je ovaj fajl u /opt/privatnicasovi-dev/compose.yaml (kopira ga setup-dev.sh).
+# Tajne su u /opt/privatnicasovi-dev/.env (pravi ih setup-dev.sh, nikad u gitu).
+#
+# Kontejneri se priključuju na mrežu produkcije (privatnicasovi_default), da bi:
+#  - dev API došao do SQL Servera (kontejner "db"), ali u SVOJU bazu appdb_dev sa svojim korisnikom,
+#  - produkcijski Caddy mogao da prosljeđuje dev.privatnicasovi.me na api-dev i web-dev.
+# Servisi se NE smiju zvati "api" ili "db": na istoj mreži bi se ta imena pomiješala sa produkcijom.
+name: privatnicasovi-dev
+
+services:
+  api-dev:
+    image: privatnicasovi-api:dev
+    restart: unless-stopped
+    environment:
+      # Development: test nalozi i admin se prave sami, Swagger radi, a emailovi se ne šalju
+      # (verifikacioni kod i link za reset lozinke se upisuju u log: docker logs privatnicasovi-dev-api-dev-1)
+      ASPNETCORE_ENVIRONMENT: Development
+      ASPNETCORE_HTTP_PORTS: "8080"
+      ConnectionStrings__DefaultConnection: "Server=db;Database=appdb_dev;User Id=privatnicasovi_api_dev;Password=${DEV_DB_PASSWORD:?Nedostaje DEV_DB_PASSWORD};Encrypt=True;TrustServerCertificate=True"
+      Jwt__Key: "${DEV_JWT_KEY:?Nedostaje DEV_JWT_KEY}"
+      Jwt__Issuer: "https://dev.privatnicasovi.me"
+      Jwt__Audience: "https://dev.privatnicasovi.me"
+      Jwt__ExpiryMinutes: "15"
+      Jwt__RefreshTokenExpiryDays: "7"
+      FrontendUrl: "https://dev.privatnicasovi.me"
+      Cors__AllowedOrigins__0: "https://dev.privatnicasovi.me"
+      SeedAdmin__Password: "${DEV_SEED_ADMIN_PASSWORD:?Nedostaje DEV_SEED_ADMIN_PASSWORD}"
+      Logging__LogLevel__Default: "Information"
+      Logging__LogLevel__Microsoft.AspNetCore: "Warning"
+      Logging__LogLevel__Microsoft.EntityFrameworkCore: "Warning"
+    ports:
+      # Samo za provjeru sa samog servera (deploy skripta); spolja se ide preko Caddy-ja
+      - "127.0.0.1:8081:8080"
+    mem_limit: 512m
+    networks: [prod]
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
+
+  web-dev:
+    # Statički fajlovi Angular aplikacije (dev build); deploy skripta ih kopira u ./web
+    image: caddy:2
+    restart: unless-stopped
+    command: ["caddy", "run", "--config", "/etc/caddy/Caddyfile", "--adapter", "caddyfile"]
+    volumes:
+      - ./web.Caddyfile:/etc/caddy/Caddyfile:ro
+      - ./web:/srv:ro
+    mem_limit: 64m
+    networks: [prod]
+    logging:
+      driver: json-file
+      options:
+        max-size: "5m"
+        max-file: "2"
+
+networks:
+  prod:
+    external: true
+    name: privatnicasovi_default

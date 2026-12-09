@@ -1,0 +1,103 @@
+{
+  "id": "/",
+  "name": "Privatni Časovi - Nastavnici u CG",
+  "short_name": "Privatni Časovi",
+  "theme_color": "#0c6ebd",
+  "background_color": "#f8fafc",
+  "display": "standalone",
+  "scope": "./",
+  "start_url": "./",
+  "lang": "sr-Latn-ME",
+  "description": "Pronađi nastavnika za privatne časove u Crnoj Gori",
+  "icons": [
+    {
+      "src": "assets/icons/icon-192x192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "assets/icons/icon-512x512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "assets/icons/icon-maskable-512x512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "screenshots": [
+    {
+      "src": "assets/screenshots/pocetna.jpg",
+      "sizes": "738x1600",
+      "type": "image/jpeg",
+      "form_factor": "narrow",
+      "label": "Početna – pronađi nastavnika"
+    },
+    {
+      "src": "assets/screenshots/nastavnici.jpg",
+      "sizes": "738x1600",
+      "type": "image/jpeg",
+      "form_factor": "narrow",
+      "label": "Lista nastavnika sa ocjenama i cijenama"
+    },
+    {
+      "src": "assets/screenshots/kako-funkcionise.jpg",
+      "sizes": "738x1600",
+      "type": "image/jpeg",
+      "form_factor": "narrow",
+      "label": "Kako funkcioniše i popularni predmeti"
+    },
+    {
+      "src": "assets/screenshots/kontrolna-tabla.jpg",
+      "sizes": "738x1600",
+      "type": "image/jpeg",
+      "form_factor": "narrow",
+      "label": "Kontrolna tabla sa terminima i recenzijama"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Pretraga nastavnika",
+      "short_name": "Pretraga",
+      "description": "Pronađi nastavnika po predmetu ili gradu",
+      "url": "/nastavnici",
+      "icons": [
+        {
+          "src": "assets/icons/shortcuts/pretraga.png",
+          "sizes": "96x96",
+          "type": "image/png"
+        }
+      ]
+    },
+    {
+      "name": "Poruke",
+      "short_name": "Poruke",
+      "description": "Razgovori sa nastavnicima i učenicima",
+      "url": "/poruke",
+      "icons": [
+        {
+          "src": "assets/icons/shortcuts/poruke.png",
+          "sizes": "96x96",
+          "type": "image/png"
+        }
+      ]
+    },
+    {
+      "name": "Moji termini",
+      "short_name": "Termini",
+      "description": "Rezervacije i zakazani časovi",
+      "url": "/rezervacije",
+      "icons": [
+        {
+          "src": "assets/icons/shortcuts/termini.png",
+          "sizes": "96x96",
+          "type": "image/png"
+        }
+      ]
+    }
+  ]
+}
