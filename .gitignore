@@ -22,4 +22,8 @@ appsettings.*.json
 *.bak
 *.db
 *.sqlite*
-/rez/
+/rez/*
+!/rez/*.json
+!/rez/zagrijavanje/
+/rez/zagrijavanje/*
+!/rez/zagrijavanje/*.json
