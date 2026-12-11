@@ -10,7 +10,7 @@ NASTAVNIK_ID="n20"                          # javni id profila, kao u adresi /na
 N=10                                        # broj ponavljanja
 # ======================
 
-STRANICE=("home" "nastavnici" "nastavnik/$NASTAVNIK_ID")
+STRANICE=("" "nastavnici" "nastavnik/$NASTAVNIK_ID")
 LH="npx --yes lighthouse@12.8.2"
 # Headless: ne zavisi od toga da li je prozor u prvom planu (inace Lighthouse javlja NO_FCP)
 COMMON="--only-categories=performance --output=json --quiet --throttling-method=devtools"
@@ -23,7 +23,10 @@ DESK="--preset=desktop"
 
 REZ="$PWD/rez"
 mkdir -p "$REZ"
-ime() { echo "$1" | cut -d/ -f1; }   # "nastavnik/n20" -> "nastavnik"
+ime() {
+  local stranica=${1%%/*}
+  echo "${stranica:-home}"  # Zadrži postojeće nazive JSON izvještaja.
+}
 url_za() { [ "$1" = A ] && echo "$A" || echo "$B"; }
 profil_za() { echo "$REZ/chrome_profil_$1"; }
 
@@ -79,8 +82,9 @@ zagrij() {
 
 # Provjera adresa prije pocetka
 for V in A B; do
-  KOD=$(curl -s -o /dev/null -w '%{http_code}' "$(url_za "$V")/home")
-  if [ "$KOD" != 200 ]; then echo "GRESKA: $(url_za "$V")/home vraca $KOD (ocekivano 200)."; exit 1; fi
+  URL="$(url_za "$V")/"
+  KOD=$(curl -sS -o /dev/null -w '%{http_code}' "$URL")
+  if [ "$KOD" != 200 ]; then echo "GRESKA: $URL vraca $KOD (ocekivano 200)."; exit 1; fi
 done
 
 # Verzije A i B se smjenjuju u svakom ponavljanju, da promjene brzine servera

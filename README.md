@@ -8,29 +8,25 @@ Izgrađena sa **Angular 17 + Ionic 7** kao **Progressive Web App (PWA)**.
 ## Pokretanje
 
 ```bash
-npm install
-ng serve
+cd web
+npm ci
+npm start
 # Otvori http://localhost:4200
 ```
 
-Za lokalni API kopiraj `backend/API/appsettings.example.json` u
-`backend/API/appsettings.json` i popuni lokalne vrijednosti.
+Za lokalni frontend s lokalnim API-jem koristi
+`npm start -- --configuration development`. Postavljanje API-ja i SQL Servera
+opisano je u [uputstvu za backend](backend/README.md).
 
 ## Build za produkciju
 
 ```bash
-ng build --configuration=production
-# Output: dist/privatni-casovi/browser/
+cd web
+npm run build -- --configuration production
+# Izlaz: web/dist/privatni-casovi/ (iz korijena repozitorijuma)
 ```
 
-## Demo nalozi
-
-| Uloga | Email | Lozinka |
-|-------|-------|---------|
-| Nastavnik | marko@test.com | bilo koja |
-| Nastavnik | ana@test.com | bilo koja |
-| Učenik | nikola@test.com | bilo koja |
-| Učenik | maja@test.com | bilo koja |
+Za provjeru prijave koristi namjenski testni nalog u okruženju koje testiraš.
 
 ## Funkcionalnosti
 
@@ -39,11 +35,14 @@ ng build --configuration=production
 - Rezervacija termina za privatne časove
 - Chat / poruke sa nastavnicima
 - Upravljanje rezervacijama (potvrdi / otkaži / završi)
-- PWA — instalira se na telefon, radi offline
+- Instalabilna PWA sa keširanjem dijela sadržaja za rad bez mreže
 - Potpuno na crnogorskom jeziku
 
 ## Tehnologije
 
 Angular 17, Ionic 7, TypeScript, SCSS, PWA, RxJS
 
-> Aplikacija koristi mock podatke. Za produkciju povezati sa backend API-jem.
+Produkcijski frontend je na Vercelu. ASP.NET Core 8 API i SQL Server su na
+Hetzneru. Integracije su opisane u [INTEGRATION_REPORT.md](INTEGRATION_REPORT.md).
+Za Lighthouse mjerenja vidi [UPUTSTVO.md](UPUTSTVO.md) i objavljene JSON
+izvještaje u [rez/](rez/).

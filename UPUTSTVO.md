@@ -6,15 +6,8 @@ Ukupno vrijeme: oko 30 min priprema + oko 3 sata mjerenje (samo radi, ne treba s
 
 ### 1.1 Verzija B (PWA) – živi sajt
 A i B moraju biti napravljene iz **istog koda**, razlikuje se samo service worker.
-Zato prvo sve sa grane `changes-for-master` mora biti na `master`-u i deployovano:
-
-```bash
-git checkout master
-git merge changes-for-master
-git push
-```
-
-Sačekaj da prođu deploy na Vercelu i „Deploy backend to Hetzner“ na GitHubu (u ovom pushu je i CORS adresa verzije A).
+Zabilježi commit produkcijskog frontenda i koristi isti commit za verziju A.
+Provjeri da produkcijski API na Hetzneru dozvoljava zahtjeve s adrese verzije A.
 
 Provjera – na živom sajtu mora postojati keširanje API-ja sa punim adresama (broj 6 i 4, ne 3 i 3):
 
@@ -23,7 +16,7 @@ curl -s https://www.privatnicasovi.me/ngsw.json | python3 -c "import sys,json; p
 ```
 
 ### 1.2 Verzija A (bez PWA) – poseban Vercel projekat, isti commit
-Iz foldera `web`, dok si na `master`-u (poslije koraka 1.1):
+Iz foldera `web`, na istom commitu kao verzija B:
 
 ```bash
 cd web
@@ -39,10 +32,11 @@ upiši pravu adresu u `mjeri.sh` (varijabla `A`) i u `backend/API/appsettings.Pr
 
 ### 1.3 Provjera obje verzije
 U Chrome-u otvori obje adrese, DevTools (F12) > Application > Service workers:
-- `https://www.privatnicasovi.me/home` – postoji `ngsw-worker.js`, status *activated and is running*
-- `https://naucime-nopwa.vercel.app/home` – **nema** service workera, a lista nastavnika se učitava (znači da CORS radi)
+- `https://www.privatnicasovi.me/` – postoji `ngsw-worker.js`, status *activated and is running*
+- `https://naucime-nopwa.vercel.app/` – **nema** service workera, a lista nastavnika se učitava (znači da CORS radi)
 
-`mjeri.sh` ovo provjerava i sam i staje sa porukom ako nešto nije u redu.
+`mjeri.sh` očekuje HTTP 200 na `/` za obje verzije i provjerava service
+worker nakon zagrijavanja. Oznaka `home` u imenima JSON fajlova označava početnu stranicu.
 
 ## 2. Mjerenje performansi (S1–S3), oko 3 sata
 
@@ -55,6 +49,9 @@ U Chrome-u otvori obje adrese, DevTools (F12) > Application > Service workers:
    Sve je automatski: S1 sa praznim kešom, zatim dva probna prolaza da se keš i service worker pripreme
    (ne ulaze u rezultate), pa S2 i S3. Verzije A i B se smjenjuju u svakom ponavljanju.
    Ako se prekine, samo ga pokreni ponovo – urađena mjerenja preskače.
+   Za potpuno novo mjerenje koristi svjež radni direktorijum bez postojećeg
+   foldera `rez/` i iz njega pokreni skriptu njenom punom putanjom. Skripta
+   tamo pravi `rez/`. Iz istog direktorijuma pokreni i `obradi.py` punom putanjom.
 4. Kad završi:
    ```bash
    python3 obradi.py
@@ -68,11 +65,11 @@ U Chrome-u otvori obje adrese, DevTools (F12) > Application > Service workers:
 Za svaku verziju posebno, u **novom** Chrome profilu (da keš jedne ne utiče na drugu):
 
 ```bash
-google-chrome --user-data-dir=/tmp/s4-A https://naucime-nopwa.vercel.app/home
-google-chrome --user-data-dir=/tmp/s4-B https://www.privatnicasovi.me/home
+google-chrome --user-data-dir=/tmp/s4-A https://naucime-nopwa.vercel.app/
+google-chrome --user-data-dir=/tmp/s4-B https://www.privatnicasovi.me/
 ```
 
-1. Prijavi se kao učenik (npr. nikola@test.com).
+1. Prijavi se namjenskim testnim nalogom učenika.
 2. Otvori: listu nastavnika, profil jednog nastavnika, Rezervacije, jedan razgovor u Porukama. Sačekaj 40 s.
 3. DevTools > Network > izaberi **Offline**, pa osvježi stranicu (F5).
 4. Za svaku stavku iz Tabele 13 zapiši Da/Ne i napravi snimak ekrana (za prilog):

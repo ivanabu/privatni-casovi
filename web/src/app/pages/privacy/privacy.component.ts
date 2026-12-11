@@ -20,7 +20,7 @@ import { SeoService } from '../../services/seo.service';
     <ion-content class="ion-padding">
       <div class="legal-container">
         <h1 class="legal-title">Politika privatnosti</h1>
-        <p class="legal-updated">Poslednje ažuriranje: 11. mart 2026.</p>
+        <p class="legal-updated">Poslednje ažuriranje: 11. decembar 2026.</p>
 
         <section class="legal-section">
           <p>
@@ -58,13 +58,12 @@ import { SeoService } from '../../services/seo.service';
             <li>Prikazali vaš profil drugim korisnicima platforme</li>
             <li>Slali obavještenja o terminima i porukama</li>
             <li>
-              Poboljšali kvalitet usluge na osnovu anonimnih agregiranih
-              podataka
+              Mjerili posjećenost i poboljšali sajt pomoću Google Analyticsa
             </li>
           </ul>
           <p>
             Vaše podatke <strong>ne prodajemo</strong> i
-            <strong>ne dijemo</strong> s trećim licima u komercijalne svrhe.
+            <strong>ne dijelimo</strong> s trećim licima radi direktnog marketinga.
           </p>
         </section>
 
@@ -79,9 +78,13 @@ import { SeoService } from '../../services/seo.service';
               kojima ste u aktivnoj komunikaciji.
             </li>
             <li>
-              <strong>Tehničkim provajderima</strong> — koristimo Microsoft
-              Azure za hosting baze podataka i API-ja. Ovi provajderi obrađuju
-              podatke isključivo po našim uputstvima.
+              <strong>Tehničkim provajderima</strong> — API i baza podataka
+              smješteni su na infrastrukturi Hetznera, a web aplikacija se
+              isporučuje preko Vercela.
+            </li>
+            <li>
+              <strong>Googleu</strong> — Google Analytics prima podatke o
+              posjetama radi izrade statistike korišćenja sajta.
             </li>
           </ul>
         </section>
@@ -116,8 +119,17 @@ import { SeoService } from '../../services/seo.service';
           <h2>6. Kolačići (Cookies)</h2>
           <p>
             Platforma koristi lokalno skladište pregledača (localStorage) za
-            čuvanje podataka o sesiji (token za prijavu). Ne koristimo kolačiće
-            za praćenje ili analitiku trećih strana.
+            čuvanje podataka o sesiji (token za prijavu).
+          </p>
+          <p>
+            Koristimo Google Analytics, analitičku uslugu kompanije Google.
+            Google Analytics koristi kolačiće za razlikovanje posjeta i
+            prikuplja podatke kao što su posjećene stranice, interakcije sa
+            sajtom i informacije o uređaju i pregledaču. Analitičkim kolačićima
+            možete upravljati u postavkama pregledača. Više o obradi podataka
+            pročitajte u
+            <a href="https://policies.google.com/technologies/partner-sites?hl=sr"
+               class="legal-link">Googleovim informacijama o partnerskim sajtovima</a>.
           </p>
         </section>
 
