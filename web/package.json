@@ -1,0 +1,39 @@
+{
+  "name": "privatni-casovi",
+  "version": "1.0.0",
+  "author": "Ivana Bulatovic (https://github.com/ivanabu)",
+  "repository": "https://github.com/ivanabu/privatni-casovi",
+  "scripts": {
+    "ng": "ng",
+    "start": "NODE_NO_WARNINGS=1 ng serve",
+    "build": "ng build",
+    "pwa-test": "ng build --configuration dev && npx http-server dist/privatni-casovi -p 4200 -c-1 --proxy http://localhost:4200?",
+    "watch": "ng build --watch --configuration development",
+    "pwa:local": "ng build --configuration local-pwa && node scripts/serve-pwa.mjs"
+  },
+  "private": true,
+  "dependencies": {
+    "@microsoft/signalr": "^8.0.7",
+    "@angular/animations": "17.3.12",
+    "@angular/common": "17.3.12",
+    "@angular/compiler": "17.3.12",
+    "@angular/core": "17.3.12",
+    "@angular/forms": "17.3.12",
+    "@angular/platform-browser": "17.3.12",
+    "@angular/platform-browser-dynamic": "17.3.12",
+    "@angular/router": "17.3.12",
+    "@angular/service-worker": "17.3.12",
+    "@ionic/angular": "7.8.6",
+    "@ionic/angular-toolkit": "12.3.0",
+    "ionicons": "7.4.0",
+    "rxjs": "7.8.1",
+    "tslib": "2.6.3",
+    "zone.js": "0.14.10"
+  },
+  "devDependencies": {
+    "@angular-devkit/build-angular": "17.3.17",
+    "@angular/cli": "17.3.17",
+    "@angular/compiler-cli": "17.3.12",
+    "typescript": "5.4.5"
+  }
+}

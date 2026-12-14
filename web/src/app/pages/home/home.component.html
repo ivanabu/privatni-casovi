@@ -1,0 +1,204 @@
+<ion-header class="ion-no-border">
+  <ion-toolbar class="home-toolbar">
+    <ion-buttons slot="start" class="page-menu-trigger">
+      <ion-menu-button color="dark"></ion-menu-button>
+    </ion-buttons>
+    <ion-title>
+      <div class="header-title-actions">
+        <ion-button *ngIf="!auth.isLoggedIn" routerLink="/login" fill="clear" color="primary">Prijava</ion-button>
+        <img src="assets/icons/horisontal-logo.png" alt="Privatni Časovi" class="home-brand-logo" />
+      </div>
+    </ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content>
+  <!-- HERO -->
+  <div class="hero-section">
+    <div class="hero-bg"></div>
+    <div class="hero-content">
+      <div class="hero-inner">
+        <div class="hero-text">
+          <h1 class="hero-title"><span class="hero-eyebrow">Privatni časovi u Crnoj Gori</span> Pronađi <span class="highlight">nastavnika</span> <br>koji ti odgovara</h1>
+          <p class="hero-subtitle">Privatni časovi za sve uzraste i predmet. Učenje postaje lakše s pravim nastavnikom</p>
+
+          <div class="search-box">
+            <ion-icon name="search-outline" class="search-icon"></ion-icon>
+            <input type="text" [(ngModel)]="searchQuery" placeholder="Pretraga predmeta ili nastavnika..."
+                   (keyup.enter)="goToSearch()" class="search-input" />
+            <button class="search-btn" (click)="goToSearch()">
+              <ion-icon name="arrow-forward"></ion-icon>
+            </button>
+          </div>
+
+          <div class="quick-links">
+            <button class="quick-chip" *ngFor="let p of popularPredmeti" (click)="searchPredmet(p.value)">{{ p.label }}</button>
+          </div>
+        </div>
+
+        <div class="hero-visual">
+          <img src="assets/icons/hero-icon.svg" alt="" />
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- STATS -->
+  <div class="stats-section">
+    <p class="quote-text"><span class="quote-mark">"</span>Obrazovanje je najmoćnije oružje koje možeš koristiti da promijeniš svijet.<span class="quote-mark">"</span></p>
+    <span class="quote-author"> Nelson Mandela</span>
+  </div>
+
+  <app-install-banner></app-install-banner>
+
+  <!-- HOW IT WORKS -->
+  <div class="section" #stepsSection>
+    <h2 class="section-title">Kako funkcioniše?</h2>
+    <div class="steps-grid">
+      <div class="step-card">
+        <div class="step-icon" style="background: linear-gradient(135deg, #667eea, #764ba2);">
+          <ion-icon name="search-outline"></ion-icon>
+        </div>
+        <h3>Pretražite</h3>
+        <p>Pronađite nastavnika po predmetu, lokaciji ili nivou obrazovanja</p>
+      </div>
+      <div class="step-card">
+        <div class="step-icon" style="background: linear-gradient(135deg, #f093fb, #f5576c);">
+          <ion-icon name="chatbubbles-outline"></ion-icon>
+        </div>
+        <h3>Kontaktirajte</h3>
+        <p>Pošaljite poruku nastavniku i dogovorite sve detalje časa</p>
+      </div>
+      <div class="step-card">
+        <div class="step-icon" style="background: linear-gradient(135deg, #4facfe, #00f2fe);">
+          <ion-icon name="calendar-outline"></ion-icon>
+        </div>
+        <h3>Zakažite</h3>
+        <p>Rezervišite termin koji vam odgovara - online ili uživo</p>
+      </div>
+      <div class="step-card">
+        <div class="step-icon" style="background: linear-gradient(135deg, #43e97b, #38f9d7);">
+          <ion-icon name="trophy-outline"></ion-icon>
+        </div>
+        <h3>Učite</h3>
+        <p>Napredujte uz personalizovanu nastavu i ostavite recenziju</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- CATEGORIES -->
+  <div class="section categories-section">
+    <h2 class="section-title">Popularni predmeti</h2>
+    <div class="categories-grid">
+      <a class="cat-card" *ngFor="let cat of categories"
+         [routerLink]="predmetLink(cat.name)" [queryParams]="predmetQuery(cat.name)">
+        <ion-icon [name]="cat.icon" [style.color]="cat.color"></ion-icon>
+        <span>{{ cat.name }}</span>
+      </a>
+    </div>
+  </div>
+
+  <!-- POPULARNE PRETRAGE (interni linkovi ka /casovi/:predmet/:grad) -->
+  <div class="section" *ngIf="popularnePretrage.length">
+    <h2 class="section-title">Popularne pretrage</h2>
+    <div class="seo-links">
+      <a *ngFor="let p of popularnePretrage" [routerLink]="p.link">{{ p.label }}</a>
+    </div>
+  </div>
+
+  <!-- MUSIC INSTRUMENTS -->
+  <div class="section">
+    <ion-accordion-group class="instrument-accordion">
+      <ion-accordion value="music">
+        <ion-item slot="header">
+          <ion-icon name="musical-notes-outline" slot="start" color="danger"></ion-icon>
+          <ion-label>Muzički instrumenti</ion-label>
+        </ion-item>
+        <div slot="content" class="instrument-list">
+          <ion-chip *ngFor="let inst of instrumenti" color="secondary" outline
+                    (click)="searchInstrument(inst)">
+            <ion-label>{{ inst }}</ion-label>
+          </ion-chip>
+        </div>
+      </ion-accordion>
+    </ion-accordion-group>
+  </div>
+
+  <!-- TOP TEACHERS -->
+  <div class="section">
+    <div class="section-header">
+      <h2 class="section-title">Najbolje ocijenjeni</h2>
+      <ion-button fill="clear" routerLink="/nastavnici" size="small">
+        Vidi sve <ion-icon name="arrow-forward" slot="end"></ion-icon>
+      </ion-button>
+    </div>
+    <app-teacher-card *ngFor="let t of topNastavnici" [teacher]="t"></app-teacher-card>
+  </div>
+
+  <!-- CTA -->
+  <div class="cta-section" *ngIf="!auth.isLoggedIn">
+    <div class="cta-content">
+      <h2>Postanite nastavnik</h2>
+      <p>Dijelite svoje znanje i zarađujte. Pridružite se našoj zajednici!</p>
+      <ion-button routerLink="/register" shape="round" color="light" class="cta-btn">
+        Registrujte se besplatno <ion-icon name="arrow-forward" slot="end"></ion-icon>
+      </ion-button>
+    </div>
+  </div>
+
+  <!-- DONACIJE -->
+  <div class="donate-section">
+    <div class="donate-card">
+      <div class="donate-icon-wrap">
+        <ion-icon name="heart" class="donate-heart"></ion-icon>
+      </div>
+      <h2 class="donate-title">Podržite nas</h2>
+      <p class="donate-desc">
+        Ako vam je naša platforma bila od pomoći, svaka donacija — ma koliko mala — pomaže nam da razvijamo nove funkcionalnosti i unapređujemo platformu.
+      </p>
+
+      <!-- <div class="donate-amounts">
+        <button class="donate-chip" *ngFor="let amt of donationAmounts"
+                [class.selected]="selectedAmount === amt"
+                (click)="selectAmount(amt)">
+          {{ amt }}€
+        </button>
+        <button class="donate-chip custom-chip"
+                [class.selected]="selectedAmount === 'custom'"
+                (click)="selectAmount('custom')">
+          Drugi iznos
+        </button>
+      </div> -->
+
+      <div class="custom-input-wrap" *ngIf="selectedAmount === 'custom'">
+        <span class="currency-symbol">€</span>
+        <input type="number" [(ngModel)]="customAmount" placeholder="Unesite iznos"
+               class="custom-amount-input" min="1" />
+      </div>
+
+      <button class="donate-btn" (click)="openDonation()">
+        <ion-icon name="heart-outline"></ion-icon>
+        Doniraj
+      </button>
+
+      <p class="donate-note">
+        <ion-icon name="shield-checkmark-outline"></ion-icon>
+        Sigurna uplata putem Ko-fi · Hvala vam!
+      </p>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <div class="footer">
+    <div class="footer-brand">
+      <img src="assets/icons/horisontal-logo.png" alt="Privatni Časovi" class="home-brand-logo" />
+    </div>
+    <p>Platforma za privatne časove u Crnoj Gori</p>
+    <div class="footer-legal-links">
+      <a routerLink="/uslovi-koristenja">Uslovi korišćenja</a>
+      <span class="footer-sep">·</span>
+      <a routerLink="/politika-privatnosti">Politika privatnosti</a>
+    </div>
+    <p class="footer-copy">© 2026 Privatni Časovi. Izradila <a href="https://github.com/ivanabu">Ivana Bulatovic</a>. Sva prava zadržana.</p>
+  </div>
+</ion-content>

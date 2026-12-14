@@ -1,0 +1,11 @@
+# Služi Angular aplikaciju za dev okruženje (kontejner web-dev).
+# HTTPS, lozinku i /api radi glavni (produkcijski) Caddy ispred njega.
+:80 {
+	root * /srv
+	encode gzip
+	# index.html se uvijek provjerava, da se nova verzija vidi odmah poslije deploya
+	header /index.html Cache-Control "no-cache"
+	# Rute aplikacije (/nastavnici, /nastavnik/n20 ...) vraćaju index.html, kao na Vercelu
+	try_files {path} /index.html
+	file_server
+}

@@ -1,0 +1,53 @@
+#!/usr/bin/env bash
+# Deploy DEV okruženja (https://dev.privatnicasovi.me). Pokreće ga GitHub Actions
+# (.github/workflows/hetzner-dev.yml) na push u granu dev, preko:
+#   sudo -n /usr/local/sbin/deploy-privatnicasovi-dev
+# Na server ga instalira setup-dev.sh (kopija u /usr/local/sbin, vlasnik root) — izmjena
+# ovog fajla u gitu NE mijenja server dok se setup-dev.sh ponovo ne pokrene.
+# Produkciju ne dira: drugi compose projekat, druga baza, drugi lock.
+set -euo pipefail
+export PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+[[ $EUID -eq 0 && $# -eq 0 ]] || exit 1
+exec 9>/run/lock/privatnicasovi-dev-deploy.lock
+flock -n 9 || { echo 'Dev objava je vec pokrenuta.'; exit 1; }
+
+work=/home/github-runner/actions-runner/_work/naucime/naucime
+backend_src="$work/backend"
+web_src="$work/web-dev-dist"   # Angular build iz GitHub Actions (artifact web-dev)
+test -f "$backend_src/Dockerfile"
+test -f "$web_src/index.html"
+
+cd /opt/privatnicasovi-dev
+compose=(docker compose -p privatnicasovi-dev -f compose.yaml)
+"${compose[@]}" config --quiet
+
+# Backend: nova slika privatnicasovi-api:dev (prethodna ostaje kao :dev-rollback)
+if docker image inspect privatnicasovi-api:dev >/dev/null 2>&1; then
+  docker image tag privatnicasovi-api:dev privatnicasovi-api:dev-rollback
+fi
+docker build --tag privatnicasovi-api:dev "$backend_src"
+
+# Frontend: isti folder ./web (web-dev kontejner ga ima montiranog), samo novi sadržaj
+mkdir -p web
+rsync -a --delete "$web_src"/ web/
+
+"${compose[@]}" up -d --remove-orphans --force-recreate api-dev
+"${compose[@]}" up -d --remove-orphans web-dev
+
+healthy=false
+for attempt in $(seq 1 40); do
+  if curl --fail --silent --max-time 5 http://127.0.0.1:8081/api/Predmeti -o /dev/null; then
+    healthy=true
+    break
+  fi
+  sleep 3
+done
+if [[ "$healthy" != true ]]; then
+  echo 'Dev API ne odgovara. Zadnje linije loga:'
+  docker logs --tail 60 privatnicasovi-dev-api-dev-1 2>&1 || true
+  exit 1
+fi
+
+# Stare, neimenovane slike od prethodnih dev buildova (ne briše imenovane slike produkcije)
+docker image prune -f >/dev/null 2>&1 || true
+echo 'Uspjesna dev objava: https://dev.privatnicasovi.me'

@@ -1,0 +1,176 @@
+@import "@ionic/angular/css/core.css";
+@import "@ionic/angular/css/normalize.css";
+@import "@ionic/angular/css/structure.css";
+@import "@ionic/angular/css/typography.css";
+@import "@ionic/angular/css/padding.css";
+@import "@ionic/angular/css/float-elements.css";
+@import "@ionic/angular/css/text-alignment.css";
+@import "@ionic/angular/css/text-transformation.css";
+@import "@ionic/angular/css/flex-utils.css";
+@import "@ionic/angular/css/display.css";
+
+:root {
+  --ion-color-primary: #0c6ebd;
+  --ion-color-primary-rgb: 12, 110, 189;
+  --ion-color-primary-contrast: #ffffff;
+  --ion-color-primary-contrast-rgb: 255, 255, 255;
+  --ion-color-primary-shade: #0a61a6;
+  --ion-color-primary-tint: #247dc4;
+
+  --ion-color-secondary: #10b981;
+  --ion-color-secondary-rgb: 16, 185, 129;
+  --ion-color-secondary-contrast: #ffffff;
+  --ion-color-secondary-contrast-rgb: 255, 255, 255;
+  --ion-color-secondary-shade: #0ea372;
+  --ion-color-secondary-tint: #28c08e;
+
+  --ion-color-tertiary: #8b5cf6;
+  --ion-color-tertiary-rgb: 139, 92, 246;
+  --ion-color-tertiary-contrast: #ffffff;
+  --ion-color-tertiary-contrast-rgb: 255, 255, 255;
+  --ion-color-tertiary-shade: #7a51d8;
+  --ion-color-tertiary-tint: #976cf7;
+
+  --ion-color-success: #22c55e;
+  --ion-color-success-rgb: 34, 197, 94;
+  --ion-color-success-contrast: #ffffff;
+  --ion-color-success-contrast-rgb: 255, 255, 255;
+  --ion-color-success-shade: #1ead53;
+  --ion-color-success-tint: #38cb6e;
+
+  --ion-color-warning: #d97706;
+  --ion-color-warning-rgb: 217, 119, 6;
+  --ion-color-warning-contrast: #ffffff;
+  --ion-color-warning-contrast-rgb: 255, 255, 255;
+  --ion-color-warning-shade: #c26a05;
+  --ion-color-warning-tint: #e28721;
+
+  --ion-color-danger: #ef4444;
+  --ion-color-danger-rgb: 239, 68, 68;
+  --ion-color-danger-contrast: #ffffff;
+  --ion-color-danger-contrast-rgb: 255, 255, 255;
+  --ion-color-danger-shade: #d23c3c;
+  --ion-color-danger-tint: #f15757;
+
+  --ion-color-medium: #6b7280;
+  --ion-color-medium-rgb: 107, 114, 128;
+  --ion-color-medium-contrast: #ffffff;
+  --ion-color-medium-contrast-rgb: 255, 255, 255;
+  --ion-color-medium-shade: #5e6471;
+  --ion-color-medium-tint: #7a808d;
+
+  --ion-color-light: #f3f4f6;
+  --ion-color-light-rgb: 243, 244, 246;
+  --ion-color-light-contrast: #000000;
+  --ion-color-light-contrast-rgb: 0, 0, 0;
+  --ion-color-light-shade: #d6d7d8;
+  --ion-color-light-tint: #f4f5f7;
+
+  --ion-font-family: "DM Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --ion-background-color: #f8fafc;
+  --ion-toolbar-background: #ffffff;
+
+  --app-max-width: 1200px;
+  --app-gutter: 16px;
+  --app-card-shadow: 0 10px 30px rgba(15, 23, 42, 0.08);
+}
+
+/* Font loaded via index.html link tag */
+
+* {
+  font-family:
+    "DM Sans",
+    -apple-system,
+    BlinkMacSystemFont,
+    "Segoe UI",
+    Roboto,
+    sans-serif;
+}
+
+.cap-first {
+  text-transform: capitalize;
+}
+
+body {
+  background: #f8fafc;
+}
+
+ion-content {
+  --background: #f8fafc;
+  --padding-bottom: calc(var(--mobile-tab-bar-offset, 0px) + env(safe-area-inset-bottom));
+}
+
+ion-card {
+  --background: #ffffff;
+  box-shadow: var(--app-card-shadow);
+}
+
+.header-logo-left {
+  height: 28px;
+  width: auto;
+  margin-left: 8px;
+}
+
+ion-select::part(icon) {
+  color: var(--ion-color-primary);
+}
+
+ion-segment-button {
+  --color-checked: var(--ion-color-primary);
+}
+
+ion-tab-bar {
+  ion-tab-button {
+    font-size: 0.7rem;
+    ion-icon {
+      font-size: 22px;
+    }
+  }
+}
+
+.brand-mark {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 700;
+  color: #1f2937;
+  white-space: nowrap;
+}
+
+.brand-mark ion-icon {
+  font-size: 20px;
+  color: var(--ion-color-primary);
+}
+
+.brand-mark--sm span {
+  font-size: 0.85rem;
+}
+
+.brand-mark--md span {
+  font-size: 1rem;
+}
+
+.brand-mark--lg span {
+  font-size: 1.2rem;
+}
+
+.brand-mark--lg ion-icon {
+  font-size: 26px;
+}
+
+@media (min-width: 992px) {
+  .page-menu-trigger {
+    display: none;
+  }
+}
+
+::-webkit-scrollbar {
+  width: 4px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: #d1d5db;
+  border-radius: 4px;
+}
